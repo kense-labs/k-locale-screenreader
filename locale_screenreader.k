@@ -1,7 +1,7 @@
 namespace locale_screenreader;
 
 import std;
-import .internal.core;
+import .internal.locale_screenreader_core;
 
 struct ReaderBridge {
     speaking:    bool = false,
@@ -23,7 +23,7 @@ fn screenreader_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn send_event(sr: ReaderBridge&, priority: i64, msg_len: i64) -> AnnounceResult {
-    if !core::valid_priority(priority) || msg_len < 0 {
+    if !locale_screenreader_core::valid_priority(priority) || msg_len < 0 {
         return AnnounceResult { ok: false, rc: 1, .. };
     }
     if priority == 0 || msg_len == 0 {
