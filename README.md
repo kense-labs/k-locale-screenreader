@@ -1,6 +1,6 @@
 # k-locale-screenreader
 
-K1316 · 读屏事件桥 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1316 · 读屏事件桥 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 读屏器 ARIA Live 播报队列桥，按 polite/assertive 优先级决定是否打断当前朗读并过滤静音/空消息。
 
@@ -11,7 +11,7 @@ K1316 · 读屏事件桥 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import locale_screenreader;`：
 
 ```sh
-k add kense-labs/k-locale-screenreader --version "^0.1.0"
+k add kense-labs/k-locale-screenreader --version "^0.1.1"
 k lock
 k audit
 ```
