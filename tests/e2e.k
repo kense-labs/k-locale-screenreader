@@ -12,5 +12,8 @@ fn main() {
 
     let off = locale_screenreader::send_event(sr, 0, 10);
     assert(off.ok && !off.delivered && !off.interrupted);
+    assert(locale_screenreader::screenreader_diagnostic(0) == "ok");
+    assert(locale_screenreader::screenreader_diagnostic(1) == "invalid_priority_or_message");
+    assert(locale_screenreader::screenreader_diagnostic(99) == "unknown_error");
     print("E2E OK");
 }
