@@ -16,13 +16,13 @@ struct AnnounceResult {
     interrupted: bool = false,
 }
 
-fn screenreader_diagnostic(rc: i64) -> const u8[:] {
+inline fn screenreader_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_priority_or_message"; }
     return "unknown_error";
 }
 
-fn send_event(sr: ReaderBridge&, priority: i64, msg_len: i64) -> AnnounceResult {
+inline fn send_event(sr: ReaderBridge&, priority: i64, msg_len: i64) -> AnnounceResult {
     if !locale_screenreader_core::valid_priority(priority) || msg_len < 0 {
         return AnnounceResult { ok: false, rc: 1, .. };
     }
